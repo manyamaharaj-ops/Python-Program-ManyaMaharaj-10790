@@ -1,1 +1,65 @@
+import pandas as pd
+import matplotlib.pyplot as plt
 
+data = {
+    "Maths": [78, 85, 90, 65, 88, 76, 70, 95, 82, 91,
+              67, 89, 74, 93, 80, 72, 86, 77, 84, 96],
+
+    "Science": [82, 79, 91, 70, 85, 80, 75, 92, 88, 94,
+                69, 87, 78, 90, 83, 74, 89, 81, 86, 95],
+
+    "English": [75, 88, 84, 72, 90, 79, 68, 94, 85, 89,
+                71, 92, 76, 87, 82, 78, 91, 80, 83, 93],
+
+    "Computer": [90, 86, 95, 68, 92, 84, 73, 98, 89, 96,
+                 75, 91, 80, 94, 87, 79, 93, 85, 88, 97],
+
+    "History": [70, 82, 88, 74, 86, 77, 72, 90, 80, 92,
+                65, 85, 78, 89, 81, 76, 87, 79, 84, 94]
+}
+
+df = pd.DataFrame(data)
+
+# Calculate total marks
+df["Total"] = df.sum(axis=1)
+
+# Subject-wise average
+subject_average = df.mean()
+
+# Create charts
+plt.figure(figsize=(12, 10))
+
+# Bar Chart
+plt.subplot(2, 2, 1)
+subject_average.drop("Total").plot(kind="bar")
+plt.title("Subject-wise Average Marks")
+plt.ylabel("Average Marks")
+
+# Pie Chart
+plt.subplot(2, 2, 2)
+grades = pd.cut(
+    df["Total"],
+    bins=[0, 350, 400, 450, 500],
+    labels=["D", "C", "B", "A"]
+)
+grades.value_counts().plot(kind="pie", autopct="%1.1f%%")
+plt.title("Grade Distribution")
+plt.ylabel("")
+
+# Histogram
+plt.subplot(2, 2, 3)
+plt.hist(df["Total"], bins=6, edgecolor="black")
+plt.title("Student Total Marks Distribution")
+plt.xlabel("Total Marks")
+plt.ylabel("Number of Students")
+
+plt.tight_layout()
+
+# Save chart
+plt.savefig("student_performance.png", dpi=300)
+
+plt.show()
+
+# Download image
+from google.colab import files
+files.download("student_performance.png")
