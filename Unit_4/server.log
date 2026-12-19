@@ -1,1 +1,21 @@
 
+INFO Server started
+ERROR Database connection failed
+WARNING High memory usage
+INFO User logged in
+ERROR File not found
+INFO Request received
+WARNING Slow response
+ERROR Login failed
+INFO Data saved
+INFO Server running
+ERROR Invalid request
+WARNING CPU usage high
+INFO User logged out
+ERROR Connection timeout
+INFO Backup completed
+WARNING Disk space low
+INFO New request received
+ERROR Permission denied
+INFO Service active
+INFO Server stopped
