@@ -1,1 +1,52 @@
-
+[
+    {
+        "Roll No": "1",
+        "Name": "Adarsh",
+        "Marks": "85"
+    },
+    {
+        "Roll No": "2",
+        "Name": "Rahul",
+        "Marks": "78"
+    },
+    {
+        "Roll No": "3",
+        "Name": "Aman",
+        "Marks": "90"
+    },
+    {
+        "Roll No": "4",
+        "Name": "Rohit",
+        "Marks": "75"
+    },
+    {
+        "Roll No": "5",
+        "Name": "Priya",
+        "Marks": "88"
+    },
+    {
+        "Roll No": "6",
+        "Name": "Anjali",
+        "Marks": "92"
+    },
+    {
+        "Roll No": "7",
+        "Name": "Vikas",
+        "Marks": "69"
+    },
+    {
+        "Roll No": "8",
+        "Name": "Neha",
+        "Marks": "81"
+    },
+    {
+        "Roll No": "9",
+        "Name": "Sumit",
+        "Marks": "73"
+    },
+    {
+        "Roll No": "10",
+        "Name": "Pooja",
+        "Marks": "95"
+    }
+]
