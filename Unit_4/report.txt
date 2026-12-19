@@ -1,1 +1,8 @@
+SERVER LOG ANALYSIS REPORT
+-------------------------
+Total Lines: 20
+INFO Messages: 9
+ERROR Messages: 6
+WARNING Messages: 5
 
+Analysis Status: Completed
