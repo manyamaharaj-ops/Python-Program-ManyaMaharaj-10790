@@ -1,54 +1,45 @@
+
 import csv
 import json
 import xml.etree.ElementTree as ET
+import os
 
-# Create CSV file
-students = [
-    ["Roll No", "Name", "Marks"],
-    [1, "Adarsh", 85],
-    [2, "Rahul", 78],
-    [3, "Aman", 90],
-    [4, "Rohit", 75],
-    [5, "Priya", 88],
-    [6, "Anjali", 92],
-    [7, "Vikas", 69],
-    [8, "Neha", 81],
-    [9, "Sumit", 73],
-    [10, "Pooja", 95]
-]
-
-with open("students.csv", "w", newline="") as file:
-    writer = csv.writer(file)
-    writer.writerows(students)
+# Get current folder path
+folder = os.path.dirname(os.path.abspath(__file__))
 
 # Read CSV file
 student_list = []
 
-with open("students.csv", "r") as file:
+with open(os.path.join(folder, "students.csv"), "r") as file:
     reader = csv.DictReader(file)
 
     for row in reader:
         student_list.append(row)
 
 # Convert CSV to JSON
-with open("students.json", "w") as file:
+with open(os.path.join(folder, "students.json"), "w") as file:
     json.dump(student_list, file, indent=4)
 
-# Convert data to XML
+# Convert CSV to XML
 root = ET.Element("Students")
 
 for student in student_list:
     student_element = ET.SubElement(root, "Student")
 
-    for key, value in student.items():
-        ET.SubElement(student_element, key).text = value
+    ET.SubElement(student_element, "RollNo").text = student["Roll No"]
+    ET.SubElement(student_element, "Name").text = student["Name"]
+    ET.SubElement(student_element, "Marks").text = student["Marks"]
 
 tree = ET.ElementTree(root)
-tree.write("students.xml", encoding="utf-8", xml_declaration=True)
+tree.write(
+    os.path.join(folder, "students.xml"),
+    encoding="utf-8",
+    xml_declaration=True
+)
 
-# Create HTML report
-with open("report.html", "w") as file:
-    file.write("<html><body>")
+# Generate HTML report
+with open(os.path.join(folder, "report.html"), "w") as file:
+    file.write("<html><head><title>Student Report</title></head><body>")
     file.write("<h2>Student Records</h2>")
     file.write("<table border='1'>")
 
@@ -66,4 +57,6 @@ with open("report.html", "w") as file:
 
 print("CSV to JSON and XML conversion completed!")
 print("Total Students:", len(student_list))
-print("Files created: students.csv, students.json, students.xml, report.html")
+print("JSON file created successfully!")
+print("XML file created successfully!")
+print("HTML report created successfully!")
