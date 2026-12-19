@@ -1,1 +1,53 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
+<Students>
+    <Student>
+        <Roll No>1</Roll No>
+        <Name>Adarsh</Name>
+        <Marks>85</Marks>
+    </Student>
+    <Student>
+        <Roll No>2</Roll No>
+        <Name>Rahul</Name>
+        <Marks>78</Marks>
+    </Student>
+    <Student>
+        <Roll No>3</Roll No>
+        <Name>Aman</Name>
+        <Marks>90</Marks>
+    </Student>
+    <Student>
+        <Roll No>4</Roll No>
+        <Name>Rohit</Name>
+        <Marks>75</Marks>
+    </Student>
+    <Student>
+        <Roll No>5</Roll No>
+        <Name>Priya</Name>
+        <Marks>88</Marks>
+    </Student>
+    <Student>
+        <Roll No>6</Roll No>
+        <Name>Anjali</Name>
+        <Marks>92</Marks>
+    </Student>
+    <Student>
+        <Roll No>7</Roll No>
+        <Name>Vikas</Name>
+        <Marks>69</Marks>
+    </Student>
+    <Student>
+        <Roll No>8</Roll No>
+        <Name>Neha</Name>
+        <Marks>81</Marks>
+    </Student>
+    <Student>
+        <Roll No>9</Roll No>
+        <Name>Sumit</Name>
+        <Marks>73</Marks>
+    </Student>
+    <Student>
+        <Roll No>10</Roll No>
+        <Name>Pooja</Name>
+        <Marks>95</Marks>
+    </Student>
+</Students>
