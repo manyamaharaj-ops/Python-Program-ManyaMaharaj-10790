@@ -1,1 +1,30 @@
 
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Read cleaned sales data
+df = pd.read_csv("cleaned_sales.csv")
+
+# Calculate category-wise sales
+category_sales = df.groupby("Category")["Total_Sales"].sum()
+
+# Create chart
+plt.figure(figsize=(8, 5))
+
+category_sales.plot(kind="bar")
+
+plt.title("Category Wise Sales Report")
+plt.xlabel("Category")
+plt.ylabel("Total Sales")
+plt.xticks(rotation=0)
+
+plt.tight_layout()
+
+# Save chart as PNG
+plt.savefig("sales_report.png", dpi=300)
+
+plt.show()
+
+print("Sales report chart created successfully!")
